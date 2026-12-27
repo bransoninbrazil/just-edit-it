@@ -1,0 +1,96 @@
+/* gitmefive Design Standards 1.0 — 设计令牌（从 gitmefive-Standards-1.0.pdf 第 08–14 页整理）
+   适用：黄框——gitmefive 主站与商城、Deploy、Bounty、Business，以及 Bounty 安排制作的全部软件。
+   页面只引用变量名；切换深浅色时只替换值，不改层级、状态含义和焦点位置。 */
+
+:root {
+  color-scheme: light;
+
+  /* 品牌原色（只做形象识别，不做提示文字色） */
+  --brand-hand-orange: #FF650D;   /* 击掌橙：欢迎、互动、交付完成 */
+  --brand-five-blue:   #0888FA;   /* 数字蓝：商城、推荐、会员入口 */
+  --brand-star-green:  #00C78B;   /* 星标绿：发现、收藏、质量验收 */
+  --brand-sparkle:     #04C998;   /* 闪光薄荷：数字 5 的星芒 */
+  --brand-ink:         #121214;   /* 标准墨：字标、主要操作 */
+  --brand-white:       #FFFFFF;
+
+  /* 界面语义色 · 浅色 */
+  --canvas:      #F5F6F9;
+  --surface:     #FFFFFF;
+  --ink:         #17213B;
+  --muted:       #5C6577;
+  --line:        #E7E9EF;
+  --boundary:    #788297;
+  --focus:       #145CF0;
+  --positive:    #087454;
+  --warning:     #915000;
+  --critical:    #C12A43;
+  --selected:    #E5F1FF;
+  --on-selected: #144FAD;
+  --link:        #145CF0;
+
+  /* 主按钮：墨色 */
+  --primary:          #121214;
+  --primary-hover:    #303238;
+  --primary-pressed:  #454752;
+  --on-primary:       #FFFFFF;
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "Source Han Sans SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-display-latin: "Avenir Next", var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 字号/行高（桌面） */
+  --type-display: 700 48px/60px var(--font-display-latin);
+  --type-title:   600 32px/44px var(--font-sans);
+  --type-section: 600 22px/32px var(--font-sans);
+  --type-body:    400 16px/24px var(--font-sans);
+  --type-reading: 400 18px/30px var(--font-sans);
+  --type-control: 600 15px/22px var(--font-sans);
+  --type-caption: 500 13px/20px var(--font-sans);
+
+  /* 间距（4 为基础单位） */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  /* 圆角 */
+  --radius-tag: 8px; --radius-control: 12px; --radius-panel: 20px; --radius-window: 28px;
+
+  /* 尺寸 */
+  --control-h: 40px;      /* 桌面操作高 */
+  --input-h: 44px;        /* 桌面输入框 */
+  --btn-pad-x: 16px; --btn-min-w: 80px; --icon-gap: 8px;
+  --focus-ring: 2px; --focus-offset: 4px;
+  --content-max: 1200px;
+
+  /* 动效 */
+  --dur-light: 120ms; --dur-expand: 180ms; --dur-enter: 240ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { color-scheme: dark;
+    --canvas: #191B23; --surface: #262933; --ink: #F6F7FF; --muted: #B8C1D3;
+    --line: #383C47; --boundary: #95A1B6; --focus: #95BAFF; --positive: #67E5B7;
+    --warning: #FFC26C; --critical: #FF8D9E; --selected: #19375A; --on-selected: #AED2FF;
+    --link: #95BAFF;
+    --primary: #FFFFFF; --primary-hover: #E7E9EF; --primary-pressed: #B8C1D3; --on-primary: #121214;
+  }
+}
+:root[data-theme=dark] { color-scheme: dark;
+  --canvas: #191B23; --surface: #262933; --ink: #F6F7FF; --muted: #B8C1D3;
+  --line: #383C47; --boundary: #95A1B6; --focus: #95BAFF; --positive: #67E5B7;
+  --warning: #FFC26C; --critical: #FF8D9E; --selected: #19375A; --on-selected: #AED2FF;
+  --link: #95BAFF;
+  --primary: #FFFFFF; --primary-hover: #E7E9EF; --primary-pressed: #B8C1D3; --on-primary: #121214;
+}
+
+/* 移动端：操作与输入框高 48，窄屏边距 16 */
+@media (max-width: 599px) {
+  :root { --control-h: 48px; --input-h: 48px;
+    --type-display: 700 32px/40px var(--font-display-latin);
+    --type-title: 600 28px/38px var(--font-sans);
+    --type-section: 600 20px/28px var(--font-sans);
+    --type-control: 600 16px/24px var(--font-sans); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-light: 0ms; --dur-expand: 0ms; --dur-enter: 0ms; }
+}

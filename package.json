@@ -1,0 +1,25 @@
+{
+  "name": "just-edit-it",
+  "productName": "Just Edit It",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "main": "main/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/account.test.mjs test/generate.test.mjs",
+    "test:app": "electron test/run-electron.mjs",
+    "build": "node build.mjs",
+    "test:ui": "electron test/run-ui.mjs",
+    "test:ui2": "electron test/run-ui-2.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.2.1"
+  },
+  "charterSha256": "44211e84dc6d6d67e582425381ce31ea4d98f606536fdd335b6fe7e3b9f1e8eb"
+}

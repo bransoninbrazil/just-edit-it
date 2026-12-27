@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "app": "com.creaduck.just-edit-it",
+  "scannedAt": "2026-12-27T07:07:48.793Z",
+  "ai": [
+    {
+      "need": "image",
+      "route": "creaduck",
+      "where": [
+        "main/generate.mjs:48"
+      ],
+      "note": ""
+    }
+  ],
+  "other": [],
+  "audit": {
+    "checkedAt": "2026-12-27T07:07:49.016Z",
+    "ok": true,
+    "needs": [
+      {
+        "need": "image",
+        "name": "图片生成 / 改图",
+        "cheap": "doubao-seedream-5.0-flash",
+        "balanced": "doubao-seedream-5.5",
+        "quality": "doubao-seedream-5.0-pro",
+        "default": "doubao-seedream-5.5",
+        "models": 3,
+        "level": "ok",
+        "missing": false
+      }
+    ],
+    "missing": []
+  }
+}

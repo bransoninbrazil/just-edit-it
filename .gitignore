@@ -1,0 +1,7 @@
+node_modules/
+dist/
+licenses.json
+helper/jei-helper
+helper/AppIcon.icns
+helper/AppIcon.iconset/
+.DS_Store

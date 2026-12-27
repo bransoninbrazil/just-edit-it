@@ -1,0 +1,281 @@
+# Just Edit It
+
+> Just Edit It 是一款开源的 Mac 改图软件，圈出要改的地方，用一句话说明，AI 就按要求修改，也能改字、抠图、去杂物、打光和裁剪，支持图片和 PDF。需要 Apple 芯片和 macOS 13 或更新版本。
+> English: Just Edit It (JEI) is an open-source (AGPL-3.0) AI image editor for Mac. Select an area, describe the change, and only that area is edited. It also replaces text on signs and scanned PDF pages, removes backgrounds and objects, relights, and crops. It requires Apple silicon and macOS 13 or later.
+
+本文件把 README、使用教程、常见问题和更新记录合在一起，方便 AI 一次读完。对应 0.3.1 版，更新于 2026-12-27。
+
+---
+
+来源：https://github.com/bransoninbrazil/just-edit-it/blob/main/README.md
+
+## Just Edit It
+
+Just Edit It（JEI，AI 随意改）是一款开源的 Mac 改图软件。圈出想改的地方，用一句话说明怎么改，AI 就只改那里。它也能改招牌和扫描件上的字、抠图、去杂物、打光和裁剪，图片和 PDF 都能打开。
+
+- **适合谁**：要改招牌、海报、商品图或扫描件，又不想学专业修图软件的人。
+- **系统要求**：Apple 芯片的 Mac，macOS 13 或更新版本。
+- **当前版本**：0.3.1。界面为简体中文。
+- **账号和费用**：要登录 CreaDuck 账号。AI 改图按张扣积分，开始前会显示预计多少；手动工具不扣积分。
+- **许可**：源代码以 AGPL-3.0 公开，附加的署名要求见 [NOTICE](https://github.com/bransoninbrazil/just-edit-it/blob/main/NOTICE)。
+- **开发者**：gitmefive。
+
+### 下载和安装
+
+1. 到 [Releases](https://github.com/bransoninbrazil/just-edit-it/releases/latest) 下载 dmg 安装包。
+2. 打开 dmg，把“Just Edit It”拖进“应用程序”，再从“应用程序”里打开。
+3. 安装包没有 Apple 开发者签名和公证。第一次打开如果被 macOS 拦住，请到“系统设置 > 隐私与安全性”里点“仍要打开”。
+
+| 版本 | 大小 | SHA-256 |
+|---|---|---|
+| 0.3.1 | 140,909,958 字节 | `3145a788ad898e33f22411b2ccb0e24433c378c708fb4490e3a3b6b90232a20d` |
+
+也可以[从源码编译](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/DEVELOPMENT.md)。
+
+### 能做什么
+
+| 功能 | 做什么 | 要不要积分 |
+|---|---|---|
+| 对话改图 | 直接描述想怎么改，可以先圈出一块区域，也可以附参考图 | 要 |
+| 改字 | “AI 改字”贴合原图的材质和光影；“直接排字”用本机字体换字 | AI 改字要，直接排字不要 |
+| 抠图 | 去掉背景，变成透明底，再用画笔擦掉或补回边缘 | 抠图要，修边不要 |
+| 修补 | 涂掉不要的东西，AI 按周围的样子补上 | 要 |
+| 光效 | 暖光、冷光、霓虹和夜景 | 手动打光不要，AI 重打光要 |
+| 模糊 | 高斯模糊或马赛克 | 不要 |
+| 裁剪 | 固定比例、拉直、旋转、透视校正 | 不要 |
+| 调整 | 亮度、对比度、高光、阴影、色温、饱和度、锐化 | 不要 |
+
+每次修改都存成一个新版本，可以撤销、对比原图，也可以回到任何一步。原始文件不会被改动。
+
+第一次使用请看[使用教程](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/TUTORIAL.md)。
+
+### 使用前要知道
+
+- 用 AI 功能时，要改的图片和文字要求会经 CreaDuck 中转站发给模型厂商。手动工具和文字识别在本机完成。
+- 请只修改你有权修改的图片和资料，不要用来伪造证件、合同或票据。
+- AI 的结果可能有错，请核对文字、数字和细节再使用。
+
+### 说明文件
+
+| 文件 | 给谁看 |
+|---|---|
+| [使用教程](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/TUTORIAL.md) | 第一次使用的人 |
+| [常见问题](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/FAQ.md) | 遇到问题，或想先了解费用、格式和隐私的人 |
+| [更新记录](https://github.com/bransoninbrazil/just-edit-it/blob/main/CHANGELOG.md) | 想知道每个版本改了什么的人 |
+| [llms.txt](https://github.com/bransoninbrazil/just-edit-it/blob/main/llms.txt) | AI 助手和 AI 搜索，集中列出准确信息 |
+| [llms-full.txt](https://github.com/bransoninbrazil/just-edit-it/blob/main/llms-full.txt) | AI 助手，全部说明合成一个文件 |
+| [AGENTS.md](https://github.com/bransoninbrazil/just-edit-it/blob/main/AGENTS.md) | 帮忙改代码的 AI |
+| [开发说明](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/DEVELOPMENT.md) | 编译和修改代码的人 |
+
+### In English
+
+Just Edit It (JEI) is an open-source (AGPL-3.0) AI image editor for Mac. Select an area, describe the change, and only that area is edited. It can also replace text on signs and scanned pages, remove backgrounds and unwanted objects, relight, blur, crop, and adjust images, and it opens PDF files. It requires an Apple silicon Mac with macOS 13 or later and a CreaDuck account. AI edits use credits; manual tools do not. The interface is in Simplified Chinese.
+
+### 许可
+
+AGPL-3.0，全文见 [LICENSE](https://github.com/bransoninbrazil/just-edit-it/blob/main/LICENSE)，署名和名称使用的要求见 [NOTICE](https://github.com/bransoninbrazil/just-edit-it/blob/main/NOTICE)。用到的主要第三方组件：Electron（MIT）、PDF.js（Apache-2.0）、pdf-lib（MIT）。
+
+联系：business@creaduck.com
+
+---
+
+来源：https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/TUTORIAL.md
+
+## Just Edit It 使用教程
+
+适用版本：0.3.1。没找到答案可以看[常见问题](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/FAQ.md)。
+
+### 第一次使用
+
+1. 打开 dmg，把“Just Edit It”拖进“应用程序”，再从“应用程序”里打开。不要直接在 dmg 里运行。
+2. 如果 macOS 说无法验证开发者，到“系统设置 > 隐私与安全性”，在页面下方点“仍要打开”。
+3. 看过协议后点“同意并开始”。
+4. 点“登录 CreaDuck”。浏览器会打开，核对授权码并授权，软件会自动继续。
+
+如果已经装了 [CREADUCK-API](https://github.com/bransoninbrazil/creaduck-api-releases)，按钮会变成“使用 CREADUCK-API 的账号”，在 CREADUCK-API 里登录就行。
+
+### 打开图片或 PDF
+
+把文件拖进首页，或按 ⌘O 选择。支持 PNG、JPG、WebP、HEIC 和 PDF，TIFF、BMP 和 GIF 也可以选。
+
+打开后会在首页生成一个作品，下次可以从“最近作品”继续改。原始文件不会被改动。有密码的 PDF 要先解除密码。
+
+### 用一句话改图
+
+1. 在右侧“改图要求”里写想怎么改，例如“把招牌改成‘晴屿花房’，保留原来的质感”。
+2. 只想改一块地方，就先点左侧的“区域”，用矩形框选或画笔涂抹。选区以外的画面保持不变。
+3. 需要的话点“参考图”，附上想参考的图片。
+4. 选好模型和张数，看一下预计积分，再点“开始改图”。
+
+一次最多生成 4 张。生成多张时会让你挑一张，其余的留在下方的“待挑选”里，不会丢。
+
+没有框选时，AI 会重画整张图，大照片的尺寸可能变小，细节也可能有变化。只改局部时先框选，效果更稳。
+
+### 改招牌或海报上的字
+
+1. 点左侧的“改字”，在图片上框住原来的字。
+2. 在“替换文字”里输入新的字。
+3. 选“AI 改字”，点“生成新文字”。
+
+AI 改字会沿用原来的材质、颜色和光影，适合立体字和有背景的招牌。生成后请核对每个字。
+
+### 改扫描件和 PDF 上的字
+
+1. 打开 PDF，在左侧选要改的页。
+2. 用“改字”框住一行字。软件会自动识别文字、字号和颜色。
+3. 改成新的内容，核对字体和位置，点“应用文字”。
+
+这里默认用“直接排字”，在本机完成，不扣积分。可以调字体、字号、字重、颜色、字间距和角度。“自动取色覆盖原字”会按四周的颜色盖住旧字，适合纸张和纯色背景。
+
+编号和数字容易认错，请逐个核对。请只修改你有权修改的资料。
+
+### 其他工具
+
+- **抠图**：点“去除背景”得到透明底图片，再用画笔擦掉多余的边，或补回缺掉的边。
+- **修补**：涂掉或框住不要的东西，点“开始修补”。
+- **光效**：选暖光、冷光、霓虹或夜景。“手动打光”可以拖动光源，马上看到效果；“AI 重打光”会重新生成光影。
+- **模糊**：框住要遮的地方，选高斯模糊或马赛克。遮挡重要信息时请把强度调高，导出后再检查一遍。
+- **裁剪**：可以选比例、拉直、左右旋转。“透视校正”把四个点拖到纸张或招牌的四角，应用后会拉正。
+- **调整**：在右上角的“调整”里改亮度、对比度、色温等，边拖边看。
+
+### 撤销、对比和找回版本
+
+每次应用后，下方“版本记录”会多一个版本。点任何一个就能回到那一步。“对比原图”可以看改之前的样子。
+
+AI 已经生成的图会先存进“待挑选”。中途出错或关掉挑选窗口，都可以从那里找回，不用重新付积分。
+
+### 导出
+
+按 ⌘E 或点右上角的“导出”：
+
+| 作品 | 可以导出 |
+|---|---|
+| 图片 | PNG、JPG、WebP |
+| PDF | PDF，可以选页码；或把当前这一页导出为 PNG、JPG |
+
+还可以选大小（原始、75%、50%）和图片质量。要保留透明背景，请用 PNG 或 WebP。
+
+导出 PDF 时，没改过的页直接沿用原文件；改过的页会变成图片，里面的文字不能再选中或搜索。
+
+### 设置
+
+- **默认模型和张数**：每个模型旁边有大约多少积分一张。
+- **作品保存位置**：默认在“文稿/Just Edit It”。换位置后要重新打开软件，已有作品留在原处，不会自动搬过去。
+- **外观**：浅色、深色或跟随系统。
+- **充值**：在浏览器里完成，回到软件会自动刷新积分。
+
+### 快捷键
+
+| 快捷键 | 作用 |
+|---|---|
+| ⌘O | 打开文件 |
+| ⌘Z、⇧⌘Z | 撤销、重做 |
+| ⌘E | 导出 |
+| ⌘+、⌘−、⌘0 | 放大、缩小、适合窗口 |
+| ⌘↩ | 写好改图要求后开始改图 |
+| 空格加拖动 | 移动画面 |
+| 方向键 | 移动选区，按住 Shift 调整大小 |
+| Esc | 取消生成或清除选区 |
+
+### 更新和卸载
+
+**更新**：在“设置 > 关于”点“检查更新”。更新提示要装了 CREADUCK-API 才收得到；没装的话，请到 [Releases](https://github.com/bransoninbrazil/just-edit-it/releases/latest) 看有没有新版。
+
+**卸载**：退出软件，把“Just Edit It”拖进废纸篓。登录信息和设置还留在“资源库 > Application Support > Just Edit It”，作品在“文稿/Just Edit It”，不需要的话请自己删除。
+
+---
+
+来源：https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/FAQ.md
+
+## Just Edit It 常见问题
+
+适用版本：0.3.1。一步一步的用法见[使用教程](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/TUTORIAL.md)。
+
+### Just Edit It 是什么？
+
+Just Edit It 是一款开源的 Mac 改图软件。圈出要改的地方，用一句话说明，AI 就按要求修改。它也有改字、抠图、修补、光效、模糊、裁剪和调整工具，能打开图片和 PDF。
+
+### Just Edit It 要花钱吗？
+
+AI 功能按张扣 CreaDuck 积分，开始前会显示预计多少。直接排字、手动打光、模糊、裁剪、调整和抠图后的修边都不扣积分。
+
+### 不登录能用吗？
+
+不能。第一次使用要登录 CreaDuck 账号。登录后就算断网，手动工具也能继续用。
+
+### 需要什么电脑？
+
+需要 Apple 芯片的 Mac 和 macOS 13 或更新版本。Intel 芯片的 Mac、Windows 和手机都不支持。
+
+### 能用自己的 AI 密钥吗？
+
+不能。Just Edit It 的 AI 改图都走 CreaDuck 账号和积分。
+
+### 用的是什么 AI 模型？
+
+用豆包 Seedream 系列图片模型：Seedream 5.5、5.0 Flash 和 5.0 Pro。实际能选哪些，以软件里显示的为准。智能抠图只能用支持透明背景的 5.5。
+
+### 支持哪些文件？
+
+可以打开 PNG、JPG、WebP、HEIC、TIFF、BMP、GIF 和 PDF。可以导出 PNG、JPG、WebP 和 PDF。有密码的 PDF 要先解除密码。
+
+### 会改动我的原始文件吗？
+
+不会。Just Edit It 打开文件时会复制一份到作品文件夹，后面的修改都在副本上。导出时由你选择保存位置。
+
+### 没框选的地方会变吗？
+
+先框选再用 AI，选区以外的画面保持不变，只有边缘很窄的一圈会融合过渡。没有框选时，AI 会重画整张图，其他地方可能有细小变化。
+
+### 为什么导出的图变小了？
+
+没有框选就让 AI 改整张图时，结果最多约 260 万像素，大照片会变小。先框选要改的地方，就能保持原图尺寸。
+
+### 改过的 PDF 为什么不能选中文字？
+
+改过的页会保存成图片，所以不能再选中或搜索文字。没改过的页沿用原文件，不受影响。
+
+### 我的图片会上传吗？
+
+只有用 AI 功能时才会。要改的图片、参考图和文字要求会经 CreaDuck 中转站发给模型厂商；框选后只发送选区附近的画面。CreaDuck 的隐私政策写明，中转站的数据库不保存提示词和图片。识别文字用 macOS 自带的功能，在本机完成。
+
+### 取消生成会扣积分吗？
+
+可能会。如果 AI 已经开始出图，取消或关闭软件后仍可能扣积分。
+
+### 作品保存在哪里？
+
+默认在“文稿/Just Edit It”，里面是图片和版本记录，不含登录密钥。可以在设置里换位置。
+
+### Just Edit It 有广告吗？
+
+目前没有。软件里带有广告模块，但现在关着，不联网，也不显示广告。
+
+### macOS 拦住不让打开怎么办？
+
+安装包没有 Apple 开发者签名和公证。请到“系统设置 > 隐私与安全性”，在页面下方点“仍要打开”。可以用 [README](https://github.com/bransoninbrazil/just-edit-it/blob/main/README.md) 里的 SHA-256 核对下载的文件。
+
+### 可以改代码或自己发布吗？
+
+可以，要遵守 AGPL-3.0 和 [NOTICE](https://github.com/bransoninbrazil/just-edit-it/blob/main/NOTICE) 里的要求：保留原作者署名，标明改过，并换一个名称和图标。编译方法见[开发说明](https://github.com/bransoninbrazil/just-edit-it/blob/main/docs/DEVELOPMENT.md)。
+
+---
+
+还有问题，请写信到 business@creaduck.com。
+
+---
+
+来源：https://github.com/bransoninbrazil/just-edit-it/blob/main/CHANGELOG.md
+
+## 更新记录
+
+### 0.3.1（2026-12-27）
+
+第一个公开源代码的版本。
+
+- 用一句话改图，可以框选或涂抹只改一块地方，也可以附参考图，一次最多 4 张。
+- 改招牌、海报和扫描件上的字，可以用 AI，也可以直接排字。
+- 抠图、修补、光效、模糊、裁剪、透视校正和画面调整。
+- 打开 PDF 逐页修改，没改过的页导出时沿用原文件。
+- 每次修改都保留版本，可以撤销和对比原图。
+- 源代码地址改为本仓库。

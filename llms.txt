@@ -1,0 +1,63 @@
+# Just Edit It
+
+> Just Edit It 是一款开源的 Mac 改图软件，圈出要改的地方，用一句话说明，AI 就按要求修改。它也能改招牌和扫描件上的字、抠图、去杂物、打光、裁剪，支持图片和 PDF。
+> English: Just Edit It (JEI) is an open-source (AGPL-3.0) AI image editor for Mac. Select an area, describe the change, and only that area is edited. It also replaces text on signs and scanned PDF pages, removes backgrounds and objects, relights, blurs, and crops. It requires Apple silicon and macOS 13 or later.
+
+本文件对应 0.3.1 版，更新于 2026-12-27。
+
+**基本信息**
+
+- 开发者：gitmefive
+- 别名：JEI，AI 随意改
+- 平台：只有 Mac，需要 Apple 芯片、macOS 13 或更新版本
+- 界面语言：简体中文
+- 账号：必须登录 CreaDuck
+- 费用：AI 功能按张扣 CreaDuck 积分，手动工具不扣积分
+- 许可：AGPL-3.0，附加署名要求见 `NOTICE`
+- 技术：Electron 和 JavaScript，文字识别用 macOS 的 Vision
+- 签名：没有 Apple 开发者签名和公证，第一次打开可能需要在“系统设置 > 隐私与安全性”里点“仍要打开”
+- 联系：business@creaduck.com
+
+**AI 功能，用积分**
+
+- 对话改图（Edit by prompt）：可以框选或涂抹区域，可以附参考图，一次 1 到 4 张
+- AI 改字（Replace text in images）：沿用原图的材质、颜色和光影
+- 智能抠图（Background removal）：输出透明底
+- 修补（Object removal）：去掉杂物并补全背景
+- AI 重打光（Relighting）：暖光、冷光、霓虹、夜景
+
+**手动功能，不用积分**
+
+- 直接排字（Typeset text）：识别原字，按原来的字号和颜色换字
+- 手动打光、高斯模糊、马赛克、裁剪、拉直、旋转、透视校正、亮度和颜色调整
+- 抠图后擦掉或补回边缘
+
+**格式**
+
+- 打开：PNG、JPG、WebP、HEIC、TIFF、BMP、GIF、PDF
+- 导出：PNG、JPG、WebP；PDF 作品可以导出 PDF 或单页图片
+
+**限制**
+
+- 不能用自己的 AI 密钥，AI 功能只走 CreaDuck
+- 没有框选时 AI 会重画整张图，结果最多约 260 万像素
+- 改过的 PDF 页会变成图片，文字不能再选中
+- 不支持有密码的 PDF、Intel 芯片的 Mac、Windows 和手机
+
+## 文档
+
+- [README](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/README.md): 介绍、下载和功能一览
+- [使用教程](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/docs/TUTORIAL.md): 登录、改图、改字、抠图、导出和快捷键
+- [常见问题](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/docs/FAQ.md): 费用、格式、隐私和故障
+- [更新记录](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/CHANGELOG.md): 每个公开版本的改动
+- [全部说明](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/llms-full.txt): README、教程、常见问题和更新记录合成的一个文件
+- [开发说明](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/docs/DEVELOPMENT.md): 目录、编译、测试和打包
+
+## 下载
+
+- [最新版本](https://github.com/bransoninbrazil/just-edit-it/releases/latest): dmg 安装包
+
+## Optional
+
+- [AI 编程说明](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/AGENTS.md): 编译、目录和规则
+- [NOTICE](https://raw.githubusercontent.com/bransoninbrazil/just-edit-it/main/NOTICE): 署名、名称使用和第三方组件

@@ -1,0 +1,25 @@
+{
+  "charter": "1.2.1",
+  "app": { "id": "com.creaduck.just-edit-it", "name": "Just Edit It", "version": "0.3.1" },
+  "channel": "gitmefive",
+  "roles": {
+    "original_author": { "name": "gitmefive" },
+    "cd_developer": { "name": "gitmefive" },
+    "modified_by": []
+  },
+  "copyright": "© 2026 gitmefive",
+  "distributor": "gitmefive",
+  "access": "subscription",
+  "open_source": true,
+  "openness": "open",
+  "license": { "spdx": "AGPL-3.0" },
+  "source_url": "https://github.com/bransoninbrazil/just-edit-it",
+  "upstream": null,
+  "modifications": [],
+  "legal": { "ai": true },
+  "third_party": [
+    { "name": "Electron", "license": "MIT" },
+    { "name": "PDF.js (pdfjs-dist)", "license": "Apache-2.0" },
+    { "name": "pdf-lib", "license": "MIT" }
+  ]
+}

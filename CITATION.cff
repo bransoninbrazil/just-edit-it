@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or write about this software, please cite it as below."
+type: software
+title: "Just Edit It"
+abstract: "Just Edit It (JEI) is an open-source (AGPL-3.0) AI image editor for Mac. Select an area, describe the change, and only that area is edited. It also replaces text on signs and scanned PDF pages, removes backgrounds and objects, relights, and crops. It requires Apple silicon and macOS 13 or later."
+authors:
+  - name: "gitmefive"
+version: "0.3.1"
+date-released: 2026-12-27
+license: AGPL-3.0
+repository-code: "https://github.com/bransoninbrazil/just-edit-it"
+keywords:
+  - "macos"
+  - "electron"
+  - "image-editor"
+  - "ai-image-editing"
+  - "background-removal"
+  - "ocr"
+  - "pdf"
